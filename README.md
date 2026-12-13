@@ -98,6 +98,31 @@ python -m http.server 8000 --directory site --bind 127.0.0.1
 
 作者已確認網站成功部署至 GitHub Pages，GitHub Actions 顯示成功。現有 `.github/workflows/deploy.yml` 在推送至 `main` 或手動觸發時，會將 `site/` 上傳並部署。網站使用 `./style.css` 相對路徑與頁內錨點。
 
+## 專案工作流程（Workflow）
+
+### 一、AI 摘要處理流程
+
+1. 使用者開啟 PowerShell，執行 `uv run python main.py`。
+2. 使用者輸入多行文章，以 `/end` 結束輸入。
+3. Python 程式將文章與 Prompt 傳送至本機 Ollama API。
+4. Ollama 使用 `qwen2.5:3b` 模型生成摘要。
+5. 程式透過 requests 接收 JSON Lines 串流資料。
+6. PowerShell 即時顯示模型生成的摘要。
+7. 使用者對照原文，檢查三個重點及一句話總結是否正確。
+
+### 二、GitHub Pages 部署流程
+
+1. 將網站檔案保存在 `site/` 資料夾。
+2. 將修改提交至 GitHub 的 `main` 分支。
+3. GitHub Actions 依照 `.github/workflows/deploy.yml` 啟動部署流程，也可手動觸發。
+4. `actions/checkout@v6` 取得專案程式碼。
+5. `actions/configure-pages@v5` 設定 GitHub Pages。
+6. `actions/upload-pages-artifact@v4` 上傳 `site/` 資料夾。
+7. `actions/deploy-pages@v4` 發布靜態網站。
+8. 在 GitHub Actions 確認部署成功，並檢查網站內容。
+
+GitHub Pages 只用於展示靜態 HTML/CSS 網頁，不會直接執行本機 Ollama 模型。
+  
 ## AI 使用說明
 
 - Codex：協助撰寫 Python 程式、網站與 GitHub Actions，並整理錯誤處理和文件。
